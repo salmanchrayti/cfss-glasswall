@@ -1,0 +1,15 @@
+﻿[package]
+name = "cfss-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cfss-core = { path = "../cfss-core" }
+cfss-client = { path = "../cfss-client" }
+windows-sys = { version = "0.101", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_WindowsAndMessaging",
+] }

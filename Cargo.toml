@@ -1,6 +1,6 @@
-[workspace]
+﻿[workspace]
 resolver = "2"
-members = ["crates/cfss-core", "crates/cfss-runner", "crates/cfss-cli", "crates/cfss-probe", "crates/cfss-ipc", "crates/cfss-broker", "crates/cfss-client"]
+members = ["crates/cfss-core", "crates/cfss-runner", "crates/cfss-cli", "crates/cfss-probe", "crates/cfss-ipc", "crates/cfss-broker", "crates/cfss-client", "crates/cfss-gui"]
 
 [workspace.package]
 version = "0.1.0"
