@@ -161,7 +161,7 @@ fn real_main() -> Result<(), String> {
                     println!("purged {}", parsed.as_str());
                 }
             }
-        },
+        }
     }
     Ok(())
 }

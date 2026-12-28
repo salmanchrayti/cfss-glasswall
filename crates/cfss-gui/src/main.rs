@@ -1,4 +1,4 @@
-﻿#![cfg_attr(windows, windows_subsystem = "windows")]
+#![cfg_attr(windows, windows_subsystem = "windows")]
 
 use cfss_client::BrokerClient;
 use cfss_core::Policy;
@@ -14,16 +14,16 @@ use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::WindowsAndMessaging::*;
 
 // GitHub Primer Dark colors (COLORREF is 0x00BBGGRR)
-const CLR_CANVAS: u32 = 0x0017110D;     // #0D1117
-const CLR_CARD: u32 = 0x00221B16;       // #161B22
-const CLR_CARD_ALT: u32 = 0x001D1612;   // #12161D
-const CLR_BORDER: u32 = 0x003D3630;     // #30363D
-const CLR_BLUE: u32 = 0x00FFA658;       // #58A6FF
-const CLR_BLUE_SOFT: u32 = 0x00FF8B38;  // #388BFF
-const CLR_TEXT: u32 = 0x00F3EDE6;       // #E6EDF3
-const CLR_MUTED: u32 = 0x009E948B;      // #8B949E
-const CLR_GREEN: u32 = 0x0050B93F;      // #3FB950
-const CLR_AMBER: u32 = 0x002299D2;      // #D29922
+const CLR_CANVAS: u32 = 0x0017110D; // #0D1117
+const CLR_CARD: u32 = 0x00221B16; // #161B22
+const CLR_CARD_ALT: u32 = 0x001D1612; // #12161D
+const CLR_BORDER: u32 = 0x003D3630; // #30363D
+const CLR_BLUE: u32 = 0x00FFA658; // #58A6FF
+const CLR_BLUE_SOFT: u32 = 0x00FF8B38; // #388BFF
+const CLR_TEXT: u32 = 0x00F3EDE6; // #E6EDF3
+const CLR_MUTED: u32 = 0x009E948B; // #8B949E
+const CLR_GREEN: u32 = 0x0050B93F; // #3FB950
+const CLR_AMBER: u32 = 0x002299D2; // #D29922
 
 const ID_TAB_DASH: isize = 3001;
 const ID_TAB_BROKER: isize = 3002;
@@ -156,12 +156,30 @@ unsafe fn draw_brand_mark(hdc: HDC, x: i32, y: i32, sz: i32) {
     let op = SelectObject(hdc, ring_p as *mut _);
 
     let pts = [
-        POINT { x: x + sz / 2, y: y + 4 },
-        POINT { x: x + sz - 5, y: y + sz / 4 },
-        POINT { x: x + sz - 11, y: y + (sz * 3) / 4 },
-        POINT { x: x + sz / 2, y: y + sz - 4 },
-        POINT { x: x + 11, y: y + (sz * 3) / 4 },
-        POINT { x: x + 5, y: y + sz / 4 },
+        POINT {
+            x: x + sz / 2,
+            y: y + 4,
+        },
+        POINT {
+            x: x + sz - 5,
+            y: y + sz / 4,
+        },
+        POINT {
+            x: x + sz - 11,
+            y: y + (sz * 3) / 4,
+        },
+        POINT {
+            x: x + sz / 2,
+            y: y + sz - 4,
+        },
+        POINT {
+            x: x + 11,
+            y: y + (sz * 3) / 4,
+        },
+        POINT {
+            x: x + 5,
+            y: y + sz / 4,
+        },
     ];
     Polygon(hdc, pts.as_ptr(), pts.len() as i32);
 
@@ -181,7 +199,14 @@ unsafe fn draw_brand_mark(hdc: HDC, x: i32, y: i32, sz: i32) {
     DeleteObject(pulse_b as *mut _);
 }
 
-unsafe fn draw_pipeline_diagram(hdc: HDC, x: i32, y: i32, w: i32, mono_font: HFONT, ui_font: HFONT) {
+unsafe fn draw_pipeline_diagram(
+    hdc: HDC,
+    x: i32,
+    y: i32,
+    w: i32,
+    mono_font: HFONT,
+    ui_font: HFONT,
+) {
     let panel_b = CreateSolidBrush(CLR_CARD_ALT);
     let node_b = CreateSolidBrush(CLR_CARD);
     let border_p = CreatePen(PS_SOLID as i32, 1, CLR_BLUE_SOFT);
@@ -192,7 +217,13 @@ unsafe fn draw_pipeline_diagram(hdc: HDC, x: i32, y: i32, w: i32, mono_font: HFO
 
     Rectangle(hdc, x, y, x + w, y + 132);
     SelectObject(hdc, mono_font as *mut _);
-    draw_str(hdc, x + 16, y + 12, "EXECUTION PIPELINE  //  NAMED PIPE & FAIL-CLOSED GUARD", CLR_BLUE);
+    draw_str(
+        hdc,
+        x + 16,
+        y + 12,
+        "EXECUTION PIPELINE  //  NAMED PIPE & FAIL-CLOSED GUARD",
+        CLR_BLUE,
+    );
 
     let stage_w = (w - 96) / 3;
     let sy = y + 40;
@@ -279,7 +310,13 @@ unsafe extern "system" fn wnd_proc(
             Rectangle(hdc, 20, 16, 880, 112);
             draw_brand_mark(hdc, 32, 26, 76);
 
-            draw_str(hdc, 122, 26, "CFSS v0.1  •  GitHub Dark Sandbox Console", CLR_TEXT);
+            draw_str(
+                hdc,
+                122,
+                26,
+                "CFSS v0.1  •  GitHub Dark Sandbox Console",
+                CLR_TEXT,
+            );
 
             SelectObject(hdc, body_f as *mut _);
             draw_str(
@@ -314,7 +351,13 @@ unsafe extern "system" fn wnd_proc(
             match snap.tab {
                 TabView::Dashboard => {
                     SelectObject(hdc, mono_f as *mut _);
-                    draw_str(hdc, 38, 182, "OVERVIEW  //  LIVE BROKER & POLICY TELEMETRY", CLR_BLUE);
+                    draw_str(
+                        hdc,
+                        38,
+                        182,
+                        "OVERVIEW  //  LIVE BROKER & POLICY TELEMETRY",
+                        CLR_BLUE,
+                    );
 
                     SelectObject(hdc, body_f as *mut _);
                     draw_str(hdc, 38, 210, &snap.broker_status, status_clr);
@@ -325,7 +368,13 @@ unsafe extern "system" fn wnd_proc(
                 }
                 TabView::Broker => {
                     SelectObject(hdc, mono_f as *mut _);
-                    draw_str(hdc, 38, 182, "BROKER IPC  //  NAMED PIPE & BOX MANAGEMENT", CLR_BLUE);
+                    draw_str(
+                        hdc,
+                        38,
+                        182,
+                        "BROKER IPC  //  NAMED PIPE & BOX MANAGEMENT",
+                        CLR_BLUE,
+                    );
 
                     SelectObject(hdc, body_f as *mut _);
                     draw_str(hdc, 38, 214, &snap.broker_status, status_clr);
@@ -349,7 +398,13 @@ unsafe extern "system" fn wnd_proc(
                 }
                 TabView::Policy => {
                     SelectObject(hdc, mono_f as *mut _);
-                    draw_str(hdc, 38, 182, "POLICY ENGINE  //  SHA-256 & FAIL-CLOSED GUARD", CLR_BLUE);
+                    draw_str(
+                        hdc,
+                        38,
+                        182,
+                        "POLICY ENGINE  //  SHA-256 & FAIL-CLOSED GUARD",
+                        CLR_BLUE,
+                    );
 
                     SelectObject(hdc, body_f as *mut _);
                     draw_str(hdc, 38, 214, &snap.policy_summary, CLR_TEXT);
