@@ -1,5 +1,10 @@
-#![cfg_attr(windows, windows_subsystem = "windows")]
+﻿#![cfg_attr(windows, windows_subsystem = "windows")]
 
+#[cfg(not(windows))]
+fn main() {
+    eprintln!("cfss-gui is a native Windows (Win32/GDI) executable.");
+}
+#[cfg(windows)]
 use cfss_client::BrokerClient;
 use cfss_core::Policy;
 use std::ffi::OsStr;
@@ -148,7 +153,7 @@ unsafe fn draw_str(hdc: HDC, x: i32, y: i32, text: &str, color: u32) {
 
 unsafe fn draw_brand_mark(hdc: HDC, x: i32, y: i32, sz: i32) {
     let badge_b = CreateSolidBrush(CLR_CARD_ALT);
-    let ring_p = CreatePen(PS_SOLID as i32, 2, CLR_BLUE);
+    let ring_p = CreatePen(PS_SOLID, 2, CLR_BLUE);
     let core_b = CreateSolidBrush(CLR_CANVAS);
     let pulse_b = CreateSolidBrush(CLR_GREEN);
 
@@ -209,8 +214,8 @@ unsafe fn draw_pipeline_diagram(
 ) {
     let panel_b = CreateSolidBrush(CLR_CARD_ALT);
     let node_b = CreateSolidBrush(CLR_CARD);
-    let border_p = CreatePen(PS_SOLID as i32, 1, CLR_BLUE_SOFT);
-    let wire_p = CreatePen(PS_SOLID as i32, 2, CLR_BLUE);
+    let border_p = CreatePen(PS_SOLID, 1, CLR_BLUE_SOFT);
+    let wire_p = CreatePen(PS_SOLID, 2, CLR_BLUE);
 
     let ob = SelectObject(hdc, panel_b as *mut _);
     let op = SelectObject(hdc, border_p as *mut _);
@@ -293,7 +298,7 @@ unsafe extern "system" fn wnd_proc(
 
             let bg_b = CreateSolidBrush(CLR_CANVAS);
             let card_b = CreateSolidBrush(CLR_CARD);
-            let border_p = CreatePen(PS_SOLID as i32, 1, CLR_BORDER);
+            let border_p = CreatePen(PS_SOLID, 1, CLR_BORDER);
 
             let title_f = create_ui_font(-24, FW_BOLD as i32, "Segoe UI");
             let body_f = create_ui_font(-17, FW_NORMAL as i32, "Segoe UI");
