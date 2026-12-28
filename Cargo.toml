@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/cfss-core", "crates/cfss-runner", "crates/cfss-cli", "crates/cfss-probe", "crates/cfss-ipc", "crates/cfss-broker", "crates/cfss-client"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+sha2 = "0.10"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+tempfile = "3"

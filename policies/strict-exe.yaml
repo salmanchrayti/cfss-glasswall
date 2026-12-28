@@ -1,0 +1,54 @@
+schema_version: 1
+policy_id: strict-exe-untrusted-v1
+description: 'Untrusted executable: full Default-Deny'
+match:
+  file_type: [exe, msi, scr, bat, ps1, js, vbs]
+  any_of:
+    - zone_id: 3
+    - signature: unsigned
+  except:
+    - publisher_thumbprint: 'REPLACE_WITH_TRUSTED_THUMBPRINT'
+isolation:
+  backend: light
+  ultra_strict_lpac: false
+  integrity_level: low
+filesystem:
+  default: deny
+  allow:
+    - { path: '${SESSION}/in', access: read_execute }
+    - { path: '${SESSION}/work', access: read_write, quota_mb: 512 }
+  deny_always:
+    - '${USERPROFILE}'
+    - '${PROGRAMDATA}/CFSS'
+  user_grants: []
+registry:
+  default: deny
+  private_hive_only: true
+  deny_always:
+    - 'HKLM'
+    - 'HKCU/Software/Microsoft/Windows/CurrentVersion/Run'
+network:
+  mode: offline
+  allowlist: []
+  log_attempts: true
+os:
+  allow_elevation: false
+  block_persistence: true
+  allow_child_processes: true
+  max_child_processes: 8
+  allow_dynamic_code: true
+resources:
+  max_memory_mb: 2048
+  cpu_rate_percent: 50
+  max_runtime_minutes: 30
+  max_processes: 16
+clipboard:
+  read: deny
+  write: deny
+  paste_in_once: true
+session:
+  on_exit: report_then_ask
+  retain_report_days: 30
+tagging:
+  persistent: true
+  tag: strict-exe

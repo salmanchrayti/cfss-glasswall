@@ -1,0 +1,11 @@
+[package]
+name = "cfss"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cfss-core = { path = "../cfss-core" }
+cfss-runner = { path = "../cfss-runner" }
+clap.workspace = true
+cfss-client = { path = "../cfss-client" }
