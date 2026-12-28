@@ -1,7 +1,7 @@
-#![cfg_attr(windows, windows_subsystem = "windows")]
+﻿#![cfg_attr(windows, windows_subsystem = "windows")]
 
 #[cfg(not(windows))]
-fn main() {
+pub fn main() {
     eprintln!("cfss-gui is a native Windows (Win32/GDI) executable.");
 }
 
@@ -458,7 +458,7 @@ mod win_impl {
         }
     }
 
-    fn main() {
+    pub fn main() {
         let mut model = AppModel::default();
         refresh_model(&mut model);
         let shared = Arc::new(Mutex::new(model));
@@ -535,6 +535,6 @@ mod win_impl {
 }
 
 #[cfg(windows)]
-fn main() {
-    unsafe { win_impl::main() }
+pub fn main() {
+    win_impl::main()
 }
