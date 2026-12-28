@@ -12,8 +12,14 @@ fn strict_policy_parses_and_is_stable() {
 }
 
 fn mutate(from: &str, to: &str) -> Result<Policy, cfss_core::PolicyError> {
-    assert!(STRICT.contains(from), "test fixture drifted: {from}");
-    Policy::from_yaml(&STRICT.replace(from, to))
+    let normalized = STRICT.replace("\r\n", "\n");
+    let from_norm = from.replace("\r\n", "\n");
+    let to_norm = to.replace("\r\n", "\n");
+    assert!(
+        normalized.contains(&from_norm),
+        "test fixture drifted: {from}"
+    );
+    Policy::from_yaml(&normalized.replace(&from_norm, &to_norm))
 }
 
 #[test]
