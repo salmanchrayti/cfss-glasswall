@@ -1,7 +1,6 @@
-﻿#![cfg_attr(windows, windows_subsystem = "windows")]
+#![cfg_attr(windows, windows_subsystem = "windows")]
 
 #[cfg(windows)]
-
 #[cfg(not(windows))]
 pub fn main() {
     eprintln!("cfss-gui is a native Windows (Win32/GDI) executable.");
@@ -137,7 +136,8 @@ mod win_impl {
                 policy_hash: "pending".into(),
                 unsupported_count: 0,
                 policy_note: "Default-deny active".into(),
-                action_banner: "Ready — click any field, use Paste/Clear/Auto Name, or press a button".into(),
+                action_banner:
+                    "Ready — click any field, use Paste/Clear/Auto Name, or press a button".into(),
                 action_ok: true,
                 synced_utc: "Synced: --:--:-- UTC".into(),
                 box_counter: 2,
@@ -274,7 +274,11 @@ mod win_impl {
                             "v{} | proto {} | ok={}",
                             s.broker_version, s.protocol_version, s.service_ok
                         );
-                        st.ops_summary = s.operations.iter().map(|entry| format!("{entry:?}")).collect();
+                        st.ops_summary = s
+                            .operations
+                            .iter()
+                            .map(|entry| format!("{entry:?}"))
+                            .collect();
                     }
                     Err(_) => {
                         st.broker_short = "Authenticated pipe ready".into();
@@ -288,10 +292,8 @@ mod win_impl {
                         if st.selected_idx >= st.boxes.len() {
                             st.selected_idx = 0;
                         }
-                        st.action_banner = format!(
-                            "Synced with CFSSBroker ({} box(es))",
-                            st.boxes.len()
-                        );
+                        st.action_banner =
+                            format!("Synced with CFSSBroker ({} box(es))", st.boxes.len());
                         st.action_ok = true;
                     }
                     Err(e) => {
@@ -680,7 +682,16 @@ mod win_impl {
         } else {
             CLR_CYAN_SOFT
         };
-        draw_clipped(hdc, rc.x + 6, rc.y, rc.w - 12, rc.h, label, txt_clr, DT_CENTER);
+        draw_clipped(
+            hdc,
+            rc.x + 6,
+            rc.y,
+            rc.w - 12,
+            rc.h,
+            label,
+            txt_clr,
+            DT_CENTER,
+        );
         SelectObject(hdc, of);
     }
 
@@ -741,7 +752,11 @@ mod win_impl {
         } else {
             value
         };
-        let clr = if value.is_empty() { CLR_MUTED } else { CLR_TEXT };
+        let clr = if value.is_empty() {
+            CLR_MUTED
+        } else {
+            CLR_TEXT
+        };
         draw_clipped(hdc, rc.x + 8, rc.y, rc.w - 16, rc.h, display, clr, DT_LEFT);
         SelectObject(hdc, of);
     }
@@ -764,11 +779,23 @@ mod win_impl {
 
         let pts = [
             POINT { x: cx, y: top },
-            POINT { x: right, y: top + sz / 7 },
-            POINT { x: right - 2, y: mid + sz / 7 },
+            POINT {
+                x: right,
+                y: top + sz / 7,
+            },
+            POINT {
+                x: right - 2,
+                y: mid + sz / 7,
+            },
             POINT { x: cx, y: bot },
-            POINT { x: left + 2, y: mid + sz / 7 },
-            POINT { x: left, y: top + sz / 7 },
+            POINT {
+                x: left + 2,
+                y: mid + sz / 7,
+            },
+            POINT {
+                x: left,
+                y: top + sz / 7,
+            },
         ];
         Polygon(hdc, pts.as_ptr(), pts.len() as i32);
 
@@ -807,10 +834,34 @@ mod win_impl {
         let x4 = x3 + col3_w + gap;
 
         (
-            HitRect { id: ControlId::FieldBoxName, x: x1, y: row_y, w: col1_w, h: ih },
-            HitRect { id: ControlId::FieldPolicyId, x: x2, y: row_y, w: col2_w, h: ih },
-            HitRect { id: ControlId::FieldStagingToken, x: x3, y: row_y, w: col3_w, h: ih },
-            HitRect { id: ControlId::FieldContentHash, x: x4, y: row_y, w: col4_w, h: ih },
+            HitRect {
+                id: ControlId::FieldBoxName,
+                x: x1,
+                y: row_y,
+                w: col1_w,
+                h: ih,
+            },
+            HitRect {
+                id: ControlId::FieldPolicyId,
+                x: x2,
+                y: row_y,
+                w: col2_w,
+                h: ih,
+            },
+            HitRect {
+                id: ControlId::FieldStagingToken,
+                x: x3,
+                y: row_y,
+                w: col3_w,
+                h: ih,
+            },
+            HitRect {
+                id: ControlId::FieldContentHash,
+                x: x4,
+                y: row_y,
+                w: col4_w,
+                h: ih,
+            },
         )
     }
 
@@ -819,10 +870,34 @@ mod win_impl {
         let tab_y = 112;
         let tab_h = 30;
         let mut rects = vec![
-            HitRect { id: ControlId::TabOverview, x: margin, y: tab_y, w: 108, h: tab_h },
-            HitRect { id: ControlId::TabBoxes, x: margin + 116, y: tab_y, w: 92, h: tab_h },
-            HitRect { id: ControlId::TabPolicy, x: margin + 216, y: tab_y, w: 98, h: tab_h },
-            HitRect { id: ControlId::Refresh, x: (win_w - margin - 104).max(330), y: tab_y, w: 104, h: tab_h },
+            HitRect {
+                id: ControlId::TabOverview,
+                x: margin,
+                y: tab_y,
+                w: 108,
+                h: tab_h,
+            },
+            HitRect {
+                id: ControlId::TabBoxes,
+                x: margin + 116,
+                y: tab_y,
+                w: 92,
+                h: tab_h,
+            },
+            HitRect {
+                id: ControlId::TabPolicy,
+                x: margin + 216,
+                y: tab_y,
+                w: 98,
+                h: tab_h,
+            },
+            HitRect {
+                id: ControlId::Refresh,
+                x: (win_w - margin - 104).max(330),
+                y: tab_y,
+                w: 104,
+                h: tab_h,
+            },
         ];
 
         let act_y = 148;
@@ -843,7 +918,13 @@ mod win_impl {
         let mut ax = margin;
         for (id, bw) in actions {
             if ax + bw <= win_w - margin {
-                rects.push(HitRect { id, x: ax, y: act_y, w: bw, h: act_h });
+                rects.push(HitRect {
+                    id,
+                    x: ax,
+                    y: act_y,
+                    w: bw,
+                    h: act_h,
+                });
                 ax += bw + 6;
             }
         }
@@ -895,7 +976,14 @@ mod win_impl {
             WM_ERASEBKGND => 1,
             WM_KEYDOWN => {
                 let vk = wparam;
-                let ctrl_down = (unsafe { extern "system" { fn GetKeyState(nVirtKey: i32) -> i16; } GetKeyState(0x11) } as u16 & 0x8000) != 0;
+                let ctrl_down = (unsafe {
+                    extern "system" {
+                        fn GetKeyState(nVirtKey: i32) -> i16;
+                    }
+                    GetKeyState(0x11)
+                } as u16
+                    & 0x8000)
+                    != 0;
                 if ctrl_down && (vk == 0x56 || vk == 0x76) {
                     if !STATE_PTR.is_null() {
                         if let Ok(mut st) = (*STATE_PTR).lock() {
@@ -926,7 +1014,14 @@ mod win_impl {
                 0
             }
             WM_CHAR => {
-                let ctrl_down = (unsafe { extern "system" { fn GetKeyState(nVirtKey: i32) -> i16; } GetKeyState(0x11) } as u16 & 0x8000) != 0;
+                let ctrl_down = (unsafe {
+                    extern "system" {
+                        fn GetKeyState(nVirtKey: i32) -> i16;
+                    }
+                    GetKeyState(0x11)
+                } as u16
+                    & 0x8000)
+                    != 0;
                 if !ctrl_down {
                     if let Some(ch) = char::from_u32(wparam as u32) {
                         if !STATE_PTR.is_null() {
@@ -1010,7 +1105,12 @@ mod win_impl {
                 let old_bmp = SelectObject(mem_dc, mem_bmp as *mut _);
 
                 let bg_br = CreateSolidBrush(CLR_BG);
-                let full_rc = RECT { left: 0, top: 0, right: win_w, bottom: win_h };
+                let full_rc = RECT {
+                    left: 0,
+                    top: 0,
+                    right: win_w,
+                    bottom: win_h,
+                };
                 FillRect(mem_dc, &full_rc, bg_br);
                 DeleteObject(bg_br as *mut _);
                 SetBkMode(mem_dc, TRANSPARENT as i32);
@@ -1032,22 +1132,71 @@ mod win_impl {
                 let old_f = SelectObject(mem_dc, f_title as *mut _);
                 let margin = 18;
                 let inner_w = win_w - (margin * 2);
-                let status_clr = if snap.broker_online { CLR_EMERALD } else { CLR_AMBER };
+                let status_clr = if snap.broker_online {
+                    CLR_EMERALD
+                } else {
+                    CLR_AMBER
+                };
 
-                draw_card(mem_dc, margin, 12, inner_w, 86, CLR_SURFACE, CLR_BORDER, Some(CLR_CYAN));
+                draw_card(
+                    mem_dc,
+                    margin,
+                    12,
+                    inner_w,
+                    86,
+                    CLR_SURFACE,
+                    CLR_BORDER,
+                    Some(CLR_CYAN),
+                );
                 draw_shield(mem_dc, margin + 12, 21, 66, snap.broker_online);
 
                 SelectObject(mem_dc, f_title as *mut _);
-                draw_clipped(mem_dc, margin + 90, 17, 165, 28, "CFSS Glasswall", CLR_TEXT, DT_LEFT);
+                draw_clipped(
+                    mem_dc,
+                    margin + 90,
+                    17,
+                    165,
+                    28,
+                    "CFSS Glasswall",
+                    CLR_TEXT,
+                    DT_LEFT,
+                );
 
                 SelectObject(mem_dc, f_credit as *mut _);
-                draw_clipped(mem_dc, margin + 258, 22, 160, 22, "by @salmanchrayti", CLR_MUTED, DT_LEFT);
+                draw_clipped(
+                    mem_dc,
+                    margin + 258,
+                    22,
+                    160,
+                    22,
+                    "by @salmanchrayti",
+                    CLR_MUTED,
+                    DT_LEFT,
+                );
 
                 SelectObject(mem_dc, f_sub as *mut _);
-                draw_clipped(mem_dc, margin + 90, 46, inner_w - 275, 20, "File-Centric Strict Sandbox  •  Windows 10/11 (x64)", CLR_CYAN_SOFT, DT_LEFT);
+                draw_clipped(
+                    mem_dc,
+                    margin + 90,
+                    46,
+                    inner_w - 275,
+                    20,
+                    "File-Centric Strict Sandbox  •  Windows 10/11 (x64)",
+                    CLR_CYAN_SOFT,
+                    DT_LEFT,
+                );
 
                 SelectObject(mem_dc, f_mono as *mut _);
-                draw_clipped(mem_dc, margin + 90, 69, inner_w - 110, 20, "Default-Deny  |  Named Pipe IPC  |  BoxId: n/f + 16 hex", CLR_MUTED, DT_LEFT);
+                draw_clipped(
+                    mem_dc,
+                    margin + 90,
+                    69,
+                    inner_w - 110,
+                    20,
+                    "Default-Deny  |  Named Pipe IPC  |  BoxId: n/f + 16 hex",
+                    CLR_MUTED,
+                    DT_LEFT,
+                );
 
                 draw_clipped(
                     mem_dc,
@@ -1055,7 +1204,11 @@ mod win_impl {
                     19,
                     150,
                     24,
-                    if snap.broker_online { "BROKER: ONLINE" } else { "BROKER: GUARDED" },
+                    if snap.broker_online {
+                        "BROKER: ONLINE"
+                    } else {
+                        "BROKER: GUARDED"
+                    },
                     status_clr,
                     DT_RIGHT,
                 );
@@ -1072,9 +1225,15 @@ mod win_impl {
                             let is_hov = snap.hovered == Some(r.id);
                             let is_prs = snap.pressed == Some(r.id);
                             let (lbl, is_sel, acc) = match r.id {
-                                ControlId::TabOverview => ("Overview", snap.tab == ActiveTab::Overview, CLR_CYAN),
-                                ControlId::TabBoxes => ("Boxes", snap.tab == ActiveTab::Boxes, CLR_CYAN),
-                                ControlId::TabPolicy => ("Policy", snap.tab == ActiveTab::Policy, CLR_CYAN),
+                                ControlId::TabOverview => {
+                                    ("Overview", snap.tab == ActiveTab::Overview, CLR_CYAN)
+                                }
+                                ControlId::TabBoxes => {
+                                    ("Boxes", snap.tab == ActiveTab::Boxes, CLR_CYAN)
+                                }
+                                ControlId::TabPolicy => {
+                                    ("Policy", snap.tab == ActiveTab::Policy, CLR_CYAN)
+                                }
                                 ControlId::CreateBox => ("+ Create Box", false, CLR_EMERALD),
                                 ControlId::AutoName => ("Auto Name", false, CLR_CYAN_SOFT),
                                 ControlId::BoxDetails => ("Details", false, CLR_CYAN),
@@ -1142,7 +1301,16 @@ mod win_impl {
 
                 let body_top = 256;
                 let body_h = (win_h - body_top - 60).max(200);
-                draw_card(mem_dc, margin, body_top, inner_w, body_h, CLR_SURFACE, CLR_BORDER, None);
+                draw_card(
+                    mem_dc,
+                    margin,
+                    body_top,
+                    inner_w,
+                    body_h,
+                    CLR_SURFACE,
+                    CLR_BORDER,
+                    None,
+                );
 
                 match snap.tab {
                     ActiveTab::Overview => {
@@ -1155,38 +1323,177 @@ mod win_impl {
                         let k2_x = k1_x + kw + gap;
                         let k3_x = k2_x + kw + gap;
 
-                        draw_card(mem_dc, k1_x, ky, kw, kh, CLR_SURFACE_HI, CLR_BORDER, Some(status_clr));
-                        draw_card(mem_dc, k2_x, ky, kw, kh, CLR_SURFACE_HI, CLR_BORDER, Some(CLR_CYAN));
-                        draw_card(mem_dc, k3_x, ky, kw, kh, CLR_SURFACE_HI, CLR_BORDER, Some(CLR_EMERALD));
+                        draw_card(
+                            mem_dc,
+                            k1_x,
+                            ky,
+                            kw,
+                            kh,
+                            CLR_SURFACE_HI,
+                            CLR_BORDER,
+                            Some(status_clr),
+                        );
+                        draw_card(
+                            mem_dc,
+                            k2_x,
+                            ky,
+                            kw,
+                            kh,
+                            CLR_SURFACE_HI,
+                            CLR_BORDER,
+                            Some(CLR_CYAN),
+                        );
+                        draw_card(
+                            mem_dc,
+                            k3_x,
+                            ky,
+                            kw,
+                            kh,
+                            CLR_SURFACE_HI,
+                            CLR_BORDER,
+                            Some(CLR_EMERALD),
+                        );
 
                         SelectObject(mem_dc, f_mono as *mut _);
-                        draw_clipped(mem_dc, k1_x + 12, ky + 8, kw - 24, 16, "BROKER SESSION", CLR_MUTED, DT_LEFT);
-                        draw_clipped(mem_dc, k2_x + 12, ky + 8, kw - 24, 16, "ACTIVE BOXES", CLR_MUTED, DT_LEFT);
-                        draw_clipped(mem_dc, k3_x + 12, ky + 8, kw - 24, 16, "ACTIVE POLICY", CLR_MUTED, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            k1_x + 12,
+                            ky + 8,
+                            kw - 24,
+                            16,
+                            "BROKER SESSION",
+                            CLR_MUTED,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            k2_x + 12,
+                            ky + 8,
+                            kw - 24,
+                            16,
+                            "ACTIVE BOXES",
+                            CLR_MUTED,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            k3_x + 12,
+                            ky + 8,
+                            kw - 24,
+                            16,
+                            "ACTIVE POLICY",
+                            CLR_MUTED,
+                            DT_LEFT,
+                        );
 
                         SelectObject(mem_dc, f_kpi as *mut _);
-                        draw_clipped(mem_dc, k1_x + 12, ky + 28, kw - 24, 26, if snap.broker_online { "ONLINE" } else { "OFFLINE" }, status_clr, DT_LEFT);
-                        draw_clipped(mem_dc, k2_x + 12, ky + 28, kw - 24, 26, &format!("{} Box(es)", snap.boxes.len()), CLR_TEXT, DT_LEFT);
-                        draw_clipped(mem_dc, k3_x + 12, ky + 28, kw - 24, 26, &snap.policy_id, CLR_CYAN_SOFT, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            k1_x + 12,
+                            ky + 28,
+                            kw - 24,
+                            26,
+                            if snap.broker_online {
+                                "ONLINE"
+                            } else {
+                                "OFFLINE"
+                            },
+                            status_clr,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            k2_x + 12,
+                            ky + 28,
+                            kw - 24,
+                            26,
+                            &format!("{} Box(es)", snap.boxes.len()),
+                            CLR_TEXT,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            k3_x + 12,
+                            ky + 28,
+                            kw - 24,
+                            26,
+                            &snap.policy_id,
+                            CLR_CYAN_SOFT,
+                            DT_LEFT,
+                        );
 
                         SelectObject(mem_dc, f_mono as *mut _);
-                        draw_clipped(mem_dc, k1_x + 12, ky + 58, kw - 24, 20, &snap.broker_short, CLR_MUTED, DT_LEFT);
-                        draw_clipped(mem_dc, k2_x + 12, ky + 58, kw - 24, 20, "AppContainer + Job + WFP", CLR_MUTED, DT_LEFT);
-                        draw_clipped(mem_dc, k3_x + 12, ky + 58, kw - 24, 20, &snap.policy_note, CLR_MUTED, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            k1_x + 12,
+                            ky + 58,
+                            kw - 24,
+                            20,
+                            &snap.broker_short,
+                            CLR_MUTED,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            k2_x + 12,
+                            ky + 58,
+                            kw - 24,
+                            20,
+                            "AppContainer + Job + WFP",
+                            CLR_MUTED,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            k3_x + 12,
+                            ky + 58,
+                            kw - 24,
+                            20,
+                            &snap.policy_note,
+                            CLR_MUTED,
+                            DT_LEFT,
+                        );
 
                         let py = ky + kh + 12;
                         let ph = (body_h - (py - body_top) - 12).max(104);
-                        draw_card(mem_dc, margin + 14, py, inner_w - 28, ph, CLR_SURFACE_HI, CLR_BORDER, Some(CLR_CYAN));
+                        draw_card(
+                            mem_dc,
+                            margin + 14,
+                            py,
+                            inner_w - 28,
+                            ph,
+                            CLR_SURFACE_HI,
+                            CLR_BORDER,
+                            Some(CLR_CYAN),
+                        );
 
                         SelectObject(mem_dc, f_mono as *mut _);
-                        draw_clipped(mem_dc, margin + 28, py + 8, inner_w - 56, 20, "BROKER OPERATIONS & QUICK GUIDE", CLR_CYAN_SOFT, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            py + 8,
+                            inner_w - 56,
+                            20,
+                            "BROKER OPERATIONS & QUICK GUIDE",
+                            CLR_CYAN_SOFT,
+                            DT_LEFT,
+                        );
 
                         let ops_line = if snap.ops_summary.is_empty() {
                             "Enabled: Status, ListBoxes, CreateBox, Details, ResetBox, PurgeBox | Disabled: ValidatePolicy".to_string()
                         } else {
                             snap.ops_summary.join("  |  ")
                         };
-                        draw_clipped(mem_dc, margin + 28, py + 30, inner_w - 56, 20, &ops_line, CLR_TEXT, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            py + 30,
+                            inner_w - 56,
+                            20,
+                            &ops_line,
+                            CLR_TEXT,
+                            DT_LEFT,
+                        );
                         draw_clipped(
                             mem_dc,
                             margin + 28,
@@ -1209,19 +1516,46 @@ mod win_impl {
                         );
                     }
                     ActiveTab::Boxes => {
-                        draw_card(mem_dc, margin + 14, body_top + 12, inner_w - 28, body_h - 24, CLR_SURFACE_HI, CLR_BORDER, Some(CLR_CYAN));
+                        draw_card(
+                            mem_dc,
+                            margin + 14,
+                            body_top + 12,
+                            inner_w - 28,
+                            body_h - 24,
+                            CLR_SURFACE_HI,
+                            CLR_BORDER,
+                            Some(CLR_CYAN),
+                        );
                         SelectObject(mem_dc, f_mono as *mut _);
                         draw_clipped(mem_dc, margin + 28, body_top + 20, inner_w - 56, 20, "ISOLATED BOXES (CLICK ANY ROW TO SELECT, THEN USE DETAILS / RESET / PURGE)", CLR_CYAN_SOFT, DT_LEFT);
 
                         if snap.boxes.is_empty() {
                             SelectObject(mem_dc, f_body as *mut _);
-                            draw_clipped(mem_dc, margin + 28, body_top + 48, inner_w - 56, 24, "No boxes found. Click 'Auto Name' then '+ Create Box' above.", CLR_MUTED, DT_LEFT);
+                            draw_clipped(
+                                mem_dc,
+                                margin + 28,
+                                body_top + 48,
+                                inner_w - 56,
+                                24,
+                                "No boxes found. Click 'Auto Name' then '+ Create Box' above.",
+                                CLR_MUTED,
+                                DT_LEFT,
+                            );
                         } else {
                             for (i, box_id) in snap.boxes.iter().take(6).enumerate() {
                                 let sel = i == snap.selected_idx;
                                 let ry = body_top + 44 + (i as i32 * 24);
                                 if sel {
-                                    draw_card(mem_dc, margin + 26, ry, inner_w - 52, 22, CLR_BTN_IDLE, CLR_EMERALD, None);
+                                    draw_card(
+                                        mem_dc,
+                                        margin + 26,
+                                        ry,
+                                        inner_w - 52,
+                                        22,
+                                        CLR_BTN_IDLE,
+                                        CLR_EMERALD,
+                                        None,
+                                    );
                                 }
                                 SelectObject(mem_dc, f_mono as *mut _);
                                 draw_clipped(
@@ -1230,7 +1564,10 @@ mod win_impl {
                                     ry,
                                     inner_w - 68,
                                     22,
-                                    &format!("{}  {box_id}", if sel { "[SELECTED]" } else { "          " }),
+                                    &format!(
+                                        "{}  {box_id}",
+                                        if sel { "[SELECTED]" } else { "          " }
+                                    ),
                                     if sel { CLR_EMERALD } else { CLR_TEXT },
                                     DT_LEFT,
                                 );
@@ -1238,28 +1575,117 @@ mod win_impl {
                         }
 
                         SelectObject(mem_dc, f_mono as *mut _);
-                        draw_clipped(mem_dc, margin + 28, body_top + body_h - 46, inner_w - 56, 22, &snap.box_details_line, CLR_CYAN_SOFT, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            body_top + body_h - 46,
+                            inner_w - 56,
+                            22,
+                            &snap.box_details_line,
+                            CLR_CYAN_SOFT,
+                            DT_LEFT,
+                        );
                     }
                     ActiveTab::Policy => {
-                        draw_card(mem_dc, margin + 14, body_top + 12, inner_w - 28, body_h - 24, CLR_SURFACE_HI, CLR_BORDER, Some(CLR_EMERALD));
+                        draw_card(
+                            mem_dc,
+                            margin + 14,
+                            body_top + 12,
+                            inner_w - 28,
+                            body_h - 24,
+                            CLR_SURFACE_HI,
+                            CLR_BORDER,
+                            Some(CLR_EMERALD),
+                        );
                         SelectObject(mem_dc, f_mono as *mut _);
-                        draw_clipped(mem_dc, margin + 28, body_top + 20, inner_w - 56, 20, "POLICY ENGINE & BROKER CONTRACT", CLR_CYAN_SOFT, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            body_top + 20,
+                            inner_w - 56,
+                            20,
+                            "POLICY ENGINE & BROKER CONTRACT",
+                            CLR_CYAN_SOFT,
+                            DT_LEFT,
+                        );
                         SelectObject(mem_dc, f_body as *mut _);
-                        draw_clipped(mem_dc, margin + 28, body_top + 48, inner_w - 56, 22, &format!("Policy ID: {}", snap.policy_id), CLR_TEXT, DT_LEFT);
-                        draw_clipped(mem_dc, margin + 28, body_top + 74, inner_w - 56, 22, &snap.policy_note, if snap.unsupported_count == 0 { CLR_EMERALD } else { CLR_AMBER }, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            body_top + 48,
+                            inner_w - 56,
+                            22,
+                            &format!("Policy ID: {}", snap.policy_id),
+                            CLR_TEXT,
+                            DT_LEFT,
+                        );
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            body_top + 74,
+                            inner_w - 56,
+                            22,
+                            &snap.policy_note,
+                            if snap.unsupported_count == 0 {
+                                CLR_EMERALD
+                            } else {
+                                CLR_AMBER
+                            },
+                            DT_LEFT,
+                        );
                         SelectObject(mem_dc, f_mono as *mut _);
-                        draw_clipped(mem_dc, margin + 28, body_top + 102, inner_w - 56, 20, &format!("SHA-256: {}", snap.policy_hash), CLR_EMERALD, DT_LEFT);
+                        draw_clipped(
+                            mem_dc,
+                            margin + 28,
+                            body_top + 102,
+                            inner_w - 56,
+                            20,
+                            &format!("SHA-256: {}", snap.policy_hash),
+                            CLR_EMERALD,
+                            DT_LEFT,
+                        );
                         draw_clipped(mem_dc, margin + 28, body_top + 128, inner_w - 56, 20, "* ValidatePolicy is Disabled in broker; StageInput & ExecuteApprovedRequest are NotImplemented.", CLR_AMBER, DT_LEFT);
                     }
                 }
 
                 let st_y = win_h - 50;
                 SelectObject(mem_dc, f_mono as *mut _);
-                draw_clipped(mem_dc, margin, st_y, inner_w, 20, &format!("Status: {}", snap.action_banner), if snap.action_ok { CLR_EMERALD } else { CLR_CORAL }, DT_LEFT);
+                draw_clipped(
+                    mem_dc,
+                    margin,
+                    st_y,
+                    inner_w,
+                    20,
+                    &format!("Status: {}", snap.action_banner),
+                    if snap.action_ok {
+                        CLR_EMERALD
+                    } else {
+                        CLR_CORAL
+                    },
+                    DT_LEFT,
+                );
 
                 let foot_y = win_h - 26;
-                draw_clipped(mem_dc, margin, foot_y, (inner_w / 2).max(160), 20, &snap.synced_utc, CLR_MUTED, DT_LEFT);
-                draw_clipped(mem_dc, margin + (inner_w / 2), foot_y, (inner_w / 2).max(160), 20, "CFSS Glasswall  •  @salmanchrayti", CLR_MUTED, DT_RIGHT);
+                draw_clipped(
+                    mem_dc,
+                    margin,
+                    foot_y,
+                    (inner_w / 2).max(160),
+                    20,
+                    &snap.synced_utc,
+                    CLR_MUTED,
+                    DT_LEFT,
+                );
+                draw_clipped(
+                    mem_dc,
+                    margin + (inner_w / 2),
+                    foot_y,
+                    (inner_w / 2).max(160),
+                    20,
+                    "CFSS Glasswall  •  @salmanchrayti",
+                    CLR_MUTED,
+                    DT_RIGHT,
+                );
 
                 BitBlt(hdc, 0, 0, win_w, win_h, mem_dc, 0, 0, SRCCOPY);
 
@@ -1295,7 +1721,14 @@ mod win_impl {
                 let big = LoadImageW(null_mut(), wp.as_ptr(), IMAGE_ICON, 48, 48, LR_LOADFROMFILE);
                 let sm = LoadImageW(null_mut(), wp.as_ptr(), IMAGE_ICON, 16, 16, LR_LOADFROMFILE);
                 if !big.is_null() {
-                    return (big as HICON, if sm.is_null() { big as HICON } else { sm as HICON });
+                    return (
+                        big as HICON,
+                        if sm.is_null() {
+                            big as HICON
+                        } else {
+                            sm as HICON
+                        },
+                    );
                 }
             }
         }
