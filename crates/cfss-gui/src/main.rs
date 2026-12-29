@@ -977,6 +977,7 @@ mod win_impl {
             WM_KEYDOWN => {
                 let vk = wparam;
                 let ctrl_down = (unsafe {
+                    #[link(name = "user32")]
                     extern "system" {
                         fn GetKeyState(nVirtKey: i32) -> i16;
                     }
@@ -1015,6 +1016,7 @@ mod win_impl {
             }
             WM_CHAR => {
                 let ctrl_down = (unsafe {
+                    #[link(name = "user32")]
                     extern "system" {
                         fn GetKeyState(nVirtKey: i32) -> i16;
                     }
