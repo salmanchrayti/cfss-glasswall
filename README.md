@@ -53,3 +53,12 @@ cargo build --workspace
 
 - **Idea & Development:** [@salmanchrayti](https://github.com/salmanchrayti)
 - **Repository:** [salmanchrayti/cfss-glasswall](https://github.com/salmanchrayti/cfss-glasswall)
+
+---
+
+## GUI Preview
+
+![cfss-gui](docs/screenshots/cfss-gui-release.png)
+
+- Build: `cargo build --release -p cfss-gui` (`target/release/cfss-gui.exe`)
+- Icon asset: `crates/cfss-gui/assets/cfss.ico`
