@@ -1795,3 +1795,8 @@ mod win_impl {
 pub fn main() {
     win_impl::main()
 }
+
+#[cfg(not(windows))]
+fn main() {
+    eprintln!("cfss-gui is only supported on Windows");
+}
